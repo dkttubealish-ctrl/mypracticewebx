@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garmama School Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h2>GARMAMA</h2>
+            <p>School Portal</p>
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Welcome to Garmama School</h1>
+            <p>Student and Teacher Online Portal</p>
+            <p>Grade 9 – 12</p>
+            <p>Qaraaruu, Oromia, Ethiopia</p>
+        </section>
+
+        <section class="login-card">
+
+            <h2>Portal Login</h2>
+            <p>Access your school account</p>
+
+            <form id="loginForm">
+
+                <label for="role">Select Account Type</label>
+                <select id="role" required>
+                    <option value="">Choose account</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+
+                <label for="userId">Student ID / Teacher ID</label>
+                <input
+                    type="text"
+                    id="userId"
+                    placeholder="Enter your ID"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Garmama School. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
