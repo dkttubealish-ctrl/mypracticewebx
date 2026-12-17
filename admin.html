@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4UE Admin Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #102a56;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      color: #4ade80;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px 16px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #64748b;
+    }
+
+    .section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      margin-top: 12px;
+      color: #64748b;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 7px;
+      color: white;
+      background: #16a34a;
+      cursor: pointer;
+    }
+
+    #logoutBtn {
+      background: #e11d48;
+    }
+
+    #loading {
+      text-align: center;
+      padding: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>4UE ADMIN</h2>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main class="container">
+
+    <div id="loading">
+      Verifying administrator account...
+    </div>
+
+    <div id="adminDashboard" hidden>
+
+      <section class="welcome">
+        <h1>Welcome, <span id="adminName">Administrator</span>!</h1>
+        <p>Manage your 4UE Learning Platform.</p>
+      </section>
+
+      <section class="cards">
+
+        <div class="card">
+          <h3>Students</h3>
+          <p>Student management</p>
+        </div>
+
+        <div class="card">
+          <h3>Courses</h3>
+          <p>Course management</p>
+        </div>
+
+        <div class="card">
+          <h3>Payments</h3>
+          <p>Payment management</p>
+        </div>
+
+        <div class="card">
+          <h3>Enrollments</h3>
+          <p>Enrollment management</p>
+        </div>
+
+      </section>
+
+      <section class="section">
+        <h2>Administrator Profile</h2>
+        <p>Name: <span id="profileName"></span></p>
+        <p>Email: <span id="profileEmail"></span></p>
+        <p>Role: Administrator</p>
+      </section>
+
+      <section class="section">
+        <h2>Course Management</h2>
+        <p>Course creation and publishing will be implemented next.</p>
+      </section>
+
+      <section class="section">
+        <h2>Student Management</h2>
+        <p>Student management tools will be implemented next.</p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="./admin.js"></script>
+
+</body>
+</html>
