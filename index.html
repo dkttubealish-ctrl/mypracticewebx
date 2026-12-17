@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="4UE Learning - Learn new skills, access quality courses, and build your future.">
+  <meta name="theme-color" content="#10264b">
+
+  <title>4UE Learning | Build Your Future</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --navy: #10264b;
+      --blue: #2563eb;
+      --green: #16a36a;
+      --pink: #ec4899;
+      --light: #f4f7fb;
+      --white: #ffffff;
+      --text: #263449;
+      --muted: #66758a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,.12);
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: #4ade80;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #4ade80;
+    }
+
+    .nav-button {
+      background: var(--green);
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+
+    .nav-button:hover {
+      background: #128657;
+      color: white !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: linear-gradient(135deg, #10264b, #1e4b87);
+      color: white;
+      padding: 100px 0;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(74, 222, 128, .15);
+      color: #86efac;
+      padding: 7px 15px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #4ade80;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #dce8f8;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: #128657;
+    }
+
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* BENEFITS */
+
+    .benefits {
+      background: white;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .benefit-card {
+      background: var(--light);
+      padding: 28px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .benefit-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .benefit-card h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .benefit-card p {
+      color: var(--muted);
+    }
+
+    /* COURSES */
+
+    .courses {
+      background: var(--light);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 5px 20px rgba(16, 38, 75, .06);
+      border: 1px solid #e5eaf2;
+      transition: .2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(16, 38, 75, .12);
+    }
+
+    .course-icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .course-card h3 {
+      color: var(--navy);
+      margin-bottom: 9px;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .course-link {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .course-link:hover {
+      color: var(--green);
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content h2 {
+      color: var(--navy);
+      font-size: 34px;
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    /* PAYMENT */
+
+    .payment {
+      background: #eaf2ff;
+    }
+
+    .payment-content {
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .payment-content h2 {
+      color: var(--navy);
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .payment-content p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .currency {
+      display: inline-block;
+      background: white;
+      color: var(--green);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    /* CTA */
+
+    .cta {
+      background: linear-gradient(135deg, #10264b, #1e4b87);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #dce8f8;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b1931;
+      color: white;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-content p {
+      color: #c5d1e2;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #c5d1e2;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: #4ade80;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+      }
+
+      .nav-button {
+        text-align: center;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .benefit-grid,
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        4UE <span>Learning</span>
+      </a>
+
+      <button class="menu-toggle"
+              id="menuToggle"
+              aria-label="Open navigation"
+              aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#payment">Payments</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="auth.html" class="nav-button">Login / Register</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+
+          <span class="hero-label">Welcome to 4UE Learning</span>
+
+          <h1>
+            Learn Today.<br>
+            Build Your <span>Future.</span>
+          </h1>
+
+          <p>
+            Discover quality learning materials, develop practical skills,
+            and move closer to your personal and professional goals with
+            4UE Learning.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="auth.html" class="btn btn-green">
+              Get Started
+            </a>
+
+            <a href="courses.html" class="btn btn-outline">
+              Explore Courses
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Why Learn With 4UE?</h2>
+          <p>
+            A learning platform designed to help students access
+            educational opportunities.
+          </p>
+        </div>
+
+        <div class="benefit-grid">
+
+          <div class="benefit-card">
+            <div class="benefit-icon">📚</div>
+            <h3>Quality Learning</h3>
+            <p>
+              Access organized courses and learning materials
+              in different subject areas.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">📱</div>
+            <h3>Learn Anywhere</h3>
+            <p>
+              Use your phone, tablet, or computer to access
+              your learning account.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">🎯</div>
+            <h3>Build Your Skills</h3>
+            <p>
+              Develop knowledge and practical skills for
+              your future.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE CATEGORIES -->
+    <section class="courses" id="courses">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Explore Learning Areas</h2>
+          <p>
+            Discover different learning categories and find
+            materials that match your interests.
+          </p>
+        </div>
+
+        <div class="course-grid">
+
+          <article class="course-card">
+            <div class="course-icon">💻</div>
+            <h3>Technology</h3>
+            <p>
+              Explore programming, computers, web development,
+              and digital skills.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore Courses →
+            </a>
+          </article>
+
+          <article class="course-card">
+            <div class="course-icon">📊</div>
+            <h3>Business</h3>
+            <p>
+              Learn business concepts, entrepreneurship,
+              management, and professional skills.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore Courses →
+            </a>
+          </article>
+
+          <article class="course-card">
+            <div class="course-icon">🌍</div>
+            <h3>General Education</h3>
+            <p>
+              Discover educational materials and develop
+              your knowledge in different subjects.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore Courses →
+            </a>
+          </article>
+
+          <article class="course-card">
+            <div class="course-icon">🗣️</div>
+            <h3>Languages</h3>
+            <p>
+              Improve communication and language skills
+              through learning resources.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore Courses →
+            </a>
+          </article>
+
+          <article class="course-card">
+            <div class="course-icon">🔬</div>
+            <h3>Science</h3>
+            <p>
+              Explore scientific ideas, knowledge,
+              and educational subjects.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore Courses →
+            </a>
+          </article>
+
+          <article class="course-card">
+            <div class="course-icon">🎨</div>
+            <h3>Creative Skills</h3>
+            <p>
+              Develop creativity and explore design,
+              communication, and other practical skills.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore Courses →
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-content">
+
+          <h2>About 4UE Learning</h2>
+
+          <p>
+            4UE Learning is an educational platform created to
+            make digital learning resources accessible to students.
+          </p>
+
+          <p>
+            Our goal is to provide a platform where learners can
+            create accounts, explore courses, access learning
+            materials, and develop their knowledge.
+          </p>
+
+          <p>
+            We aim to make learning more accessible, flexible,
+            and useful for everyone.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="payment" id="payment">
+      <div class="container">
+        <div class="payment-content">
+
+          <span class="currency">ETB — Ethiopian Birr</span>
+
+          <h2>Learn With Flexible Course Access</h2>
+
+          <p>
+            4UE Learning is designed to support free and paid
+            learning materials. Course prices and access details
+            will be displayed on the relevant course pages.
+          </p>
+
+          <a href="courses.html" class="btn btn-green">
+            View Available Courses
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta" id="contact">
+      <div class="container">
+
+        <h2>Start Your Learning Journey</h2>
+
+        <p>
+          Create your student account and explore the
+          learning opportunities available on 4UE.
+        </p>
+
+        <a href="auth.html" class="btn btn-green">
+          Create Student Account
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        <a href="index.html" class="logo">
+          4UE <span>Learning</span>
+        </a>
+        <p>Learn Today. Build Your Future.</p>
+        <p>© <span id="currentYear"></span> 4UE Learning. All rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="auth.html">Student Login</a>
+        <a href="#about">About</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+
+      const isOpen = navLinks.classList.contains("active");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
