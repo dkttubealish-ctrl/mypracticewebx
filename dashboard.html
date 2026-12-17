@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4UE Student Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #172554;
+    }
+
+    header {
+      background: #102a56;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      color: #4ade80;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 25px 16px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #64748b;
+    }
+
+    .profile, .courses {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .profile p {
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      background: #16a34a;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    #logoutBtn {
+      background: #e11d48;
+    }
+
+    #loading {
+      text-align: center;
+      padding: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>4UE LEARNING</h2>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main class="container">
+
+    <div id="loading">
+      Loading your student account...
+    </div>
+
+    <div id="dashboard" hidden>
+
+      <section class="welcome">
+        <h1>Welcome, <span id="studentName">Student</span>!</h1>
+        <p>Welcome to your learning dashboard.</p>
+      </section>
+
+      <section class="cards">
+
+        <div class="card">
+          <h3>My Courses</h3>
+          <p id="courseCount">0 courses</p>
+        </div>
+
+        <div class="card">
+          <h3>Learning Progress</h3>
+          <p id="progress">0%</p>
+        </div>
+
+      </section>
+
+      <section class="profile">
+        <h2>My Profile</h2>
+        <p>Name: <span id="profileName"></span></p>
+        <p>Email: <span id="profileEmail"></span></p>
+        <p>Role: Student</p>
+      </section>
+
+      <section class="courses">
+        <h2>My Learning</h2>
+        <p>Your enrolled courses will appear here.</p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="./dashboard.js"></script>
+
+</body>
+</html>
