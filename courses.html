@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4UE Course Management</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #102a56;
+      color: white;
+      padding: 20px;
+    }
+
+    header h2 {
+      color: #4ade80;
+    }
+
+    main {
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .form-box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 7px;
+      margin-top: 22px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .note {
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>4UE LEARNING</h2>
+  <p>Administrator — Course Management</p>
+</header>
+
+<main>
+
+  <section class="form-box">
+
+    <h1>Create New Course</h1>
+    <p>Add free and paid courses to your learning platform.</p>
+
+    <form id="courseForm">
+
+      <label for="title">Course Title</label>
+      <input
+        type="text"
+        id="title"
+        required
+        maxlength="120"
+        placeholder="Example: Complete HTML Course"
+      >
+
+      <label for="category">Course Category</label>
+      <select id="category" required>
+        <option value="">Select category</option>
+        <option value="Programming">Programming</option>
+        <option value="Graphic Design">Graphic Design</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Business">Business</option>
+        <option value="Science">Science</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="description">Course Description</label>
+      <textarea
+        id="description"
+        required
+        maxlength="2000"
+        placeholder="Describe what students will learn..."
+      ></textarea>
+
+      <label for="courseType">Course Type</label>
+      <select id="courseType" required>
+        <option value="free">Free Course</option>
+        <option value="paid">Paid Course</option>
+      </select>
+
+      <label for="price">Course Price (ETB)</label>
+      <input
+        type="number"
+        id="price"
+        min="1"
+        step="0.01"
+        placeholder="Example: 500"
+        disabled
+      >
+
+      <label for="instructor">Instructor</label>
+      <input
+        type="text"
+        id="instructor"
+        required
+        maxlength="100"
+        placeholder="Instructor name"
+      >
+
+      <label for="image">Course Image URL</label>
+      <input
+        type="url"
+        id="image"
+        placeholder="https://example.com/course-image.jpg"
+      >
+
+      <p class="note">
+        Image upload will be added using Firebase Storage in a later stage.
+      </p>
+
+      <button type="submit" id="saveBtn">
+        Save Course as Draft
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+    </form>
+
+  </section>
+
+</main>
+
+<script type="module" src="./courses.js"></script>
+
+</body>
+</html>
