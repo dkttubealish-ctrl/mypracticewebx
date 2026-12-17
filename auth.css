@@ -1,0 +1,228 @@
+
+/* =================================
+   4UE STUDENT AUTHENTICATION DESIGN
+================================= */
+
+.auth-page {
+    background: #f5f7fc;
+    min-height: 100vh;
+    color: #17233b;
+}
+
+/* HEADER */
+
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-header a {
+    text-decoration: none;
+}
+
+/* MAIN SECTION */
+
+.auth-main {
+    width: 90%;
+    max-width: 1050px;
+    margin: 65px auto;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* INTRODUCTION */
+
+.auth-intro h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #17233b;
+    margin: 10px 0;
+}
+
+.auth-intro h1 span {
+    color: #3157c8;
+}
+
+.auth-intro p {
+    color: #68748a;
+    line-height: 1.8;
+}
+
+/* AUTHENTICATION CARD */
+
+.auth-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #e7eaf1;
+    box-shadow: 0 15px 45px rgba(20, 35, 60, 0.08);
+}
+
+/* LOGIN AND REGISTER TABS */
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 5px;
+    background: #f1f3f8;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.auth-tab {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #68748a;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    background: #ffffff;
+    color: #3157c8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* FORM INPUTS */
+
+.field-group {
+    margin-bottom: 18px;
+}
+
+.field-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #17233b;
+}
+
+.field-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #dce2ed;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    background: #ffffff;
+}
+
+.field-group input:focus {
+    border-color: #3157c8;
+    box-shadow: 0 0 0 3px rgba(49, 87, 200, 0.12);
+}
+
+/* SUBMIT BUTTON */
+
+.auth-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* PASSWORD RESET */
+
+.forgot-link {
+    display: block;
+    margin: 18px auto;
+    background: none;
+    border: none;
+    color: #3157c8;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* FORM MESSAGE */
+
+.form-message {
+    min-height: 20px;
+    color: #c0392b;
+    font-size: 13px;
+}
+
+.form-message.success {
+    color: #16835f;
+}
+
+/* SECURITY MESSAGE */
+
+.auth-security {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+    color: #8992a3;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* STUDENT DASHBOARD */
+
+.dashboard-panel {
+    background: #f6f8fc;
+    border: 1px solid #e6eaf2;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.dashboard-panel h3 {
+    color: #17233b;
+}
+
+.dashboard-panel p {
+    color: #68748a;
+    line-height: 1.7;
+}
+
+.dashboard-email {
+    color: #68748a;
+}
+
+/* HIDDEN ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media screen and (max-width: 760px) {
+
+    .auth-main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 40px auto;
+    }
+
+    .auth-intro {
+        text-align: center;
+    }
+
+    .auth-intro h1 {
+        font-size: 35px;
+    }
+
+    .auth-card {
+        padding: 22px;
+    }
+
+}
