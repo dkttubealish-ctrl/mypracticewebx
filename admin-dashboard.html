@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10264b">
+
+  <title>4U Learning | Admin Dashboard</title>
+
+  <style>
+    :root {
+      --navy: #10264b;
+      --blue: #2563eb;
+      --green: #16a36a;
+      --pink: #ec4899;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --text: #263449;
+      --muted: #718096;
+      --border: #e5eaf2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: 250px;
+      background: var(--navy);
+      color: white;
+      padding: 25px 16px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: bold;
+      padding: 5px 12px 35px;
+    }
+
+    .brand span {
+      color: #4ade80;
+    }
+
+    .sidebar-label {
+      color: #9db0cb;
+      font-size: 11px;
+      margin: 15px 12px;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      margin-bottom: 7px;
+      border-radius: 8px;
+      color: #dce8f8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #254a79;
+      color: white;
+    }
+
+    .sidebar-bottom {
+      margin-top: 35px;
+      border-top: 1px solid #ffffff25;
+      padding-top: 20px;
+    }
+
+    #logoutBtn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      background: #e94b78;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* MAIN */
+
+    .main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: white;
+      padding: 19px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      gap: 15px;
+    }
+
+    .topbar h2 {
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      background: #dceafe;
+      color: var(--blue);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .profile-info {
+      min-width: 0;
+    }
+
+    .profile-info strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .profile-info small {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .content {
+      max-width: 1250px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      color: var(--navy);
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STATISTICS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px;
+      box-shadow: 0 3px 12px #00000006;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .stat-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .blue { background: #e7efff; }
+    .green { background: #e2f7ed; }
+    .pink { background: #ffe8f1; }
+    .orange { background: #fff0df; }
+
+    .stat-card h3 {
+      font-size: 28px;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-status {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* SECTIONS */
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 24px;
+      margin-bottom: 25px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 {
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .refresh-btn {
+      background: #eaf1ff;
+      color: var(--blue);
+      border: none;
+      border-radius: 7px;
+      padding: 10px 15px;
+      font-weight: bold;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .quick-link {
+      display: block;
+      padding: 19px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .quick-link:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .quick-link strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--navy);
+    }
+
+    .quick-link p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #message {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 25px;
+    }
+
+    #loading {
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    #dashboard {
+      display: none;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 14px;
+      }
+
+      .brand {
+        padding: 5px 8px 15px;
+      }
+
+      .sidebar-label,
+      .sidebar-bottom {
+        display: none;
+      }
+
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 12px;
+      }
+
+      .topbar {
+        padding: 15px;
+      }
+
+      .content {
+        padding: 18px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card h3 {
+        font-size: 23px;
+      }
+
+      .quick-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-info {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loading">
+    <h2>4U Learning</h2>
+    <p>Checking your administrator account...</p>
+  </div>
+
+  <div id="dashboard">
+
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar">
+
+        <div class="brand">
+          4U <span>Learning</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav>
+
+          <a href="admin-dashboard.html"
+             class="nav-link active">
+            📊 Overview
+          </a>
+
+          <a href="admin-courses.html"
+             class="nav-link">
+            📚 Courses
+          </a>
+
+          <a href="admin-students.html"
+             class="nav-link">
+            👨‍🎓 Students
+          </a>
+
+          <a href="admin-materials.html"
+             class="nav-link">
+            📁 Materials
+          </a>
+
+          <a href="admin-payments.html"
+             class="nav-link">
+            💳 Payments
+          </a>
+
+          <a href="admin-reports.html"
+             class="nav-link">
+            📈 Reports
+          </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button id="logoutBtn">
+            Log Out
+          </button>
+        </div>
+
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <div class="main">
+
+        <header class="topbar">
+
+          <h2>Admin Overview</h2>
+
+          <div class="profile">
+
+            <div class="avatar" id="avatar">
+              A
+            </div>
+
+            <div class="profile-info">
+              <strong id="adminName">Administrator</strong>
+              <small id="adminEmail"></small>
+            </div>
+
+          </div>
+
+        </header>
+
+        <main class="content">
+
+          <section class="welcome">
+
+            <h1>Welcome to 4U Learning 👋</h1>
+
+            <p>
+              Manage your learning platform and monitor
+              your business performance.
+            </p>
+
+          </section>
+
+          <!-- STATISTICS -->
+
+          <section class="stats">
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <div class="stat-icon blue">👨‍🎓</div>
+                <span class="stat-status">Live data</span>
+              </div>
+
+              <h3 id="studentCount">--</h3>
+              <p>Total Students</p>
+
+            </article>
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <div class="stat-icon green">📚</div>
+                <span class="stat-status">Live data</span>
+              </div>
+
+              <h3 id="courseCount">--</h3>
+              <p>Total Courses</p>
+
+            </article>
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <div class="stat-icon pink">💳</div>
+                <span class="stat-status">Live data</span>
+              </div>
+
+              <h3 id="paymentCount">--</h3>
+              <p>Total Payment Records</p>
+
+            </article>
+
+            <article class="stat-card">
+
+              <div class="stat-top">
+                <div class="stat-icon orange">🛡️</div>
+                <span class="stat-status">Live data</span>
+              </div>
+
+              <h3 id="adminCount">--</h3>
+              <p>Administrator Accounts</p>
+
+            </article>
+
+          </section>
+
+          <!-- MANAGEMENT -->
+
+          <section class="panel">
+
+            <div class="panel-header">
+
+              <h2>Platform Management</h2>
+
+              <button class="refresh-btn"
+                      id="refreshBtn">
+                ↻ Refresh Data
+              </button>
+
+            </div>
+
+            <div class="quick-links">
+
+              <a href="admin-courses.html"
+                 class="quick-link">
+                <strong>📚 Manage Courses</strong>
+                <p>Create and manage paid and free courses.</p>
+              </a>
+
+              <a href="admin-students.html"
+                 class="quick-link">
+                <strong>👨‍🎓 Manage Students</strong>
+                <p>View student accounts and their details.</p>
+              </a>
+
+              <a href="admin-materials.html"
+                 class="quick-link">
+                <strong>📁 Learning Materials</strong>
+                <p>Organize videos, PDFs and documents.</p>
+              </a>
+
+              <a href="admin-payments.html"
+                 class="quick-link">
+                <strong>💳 Manage Payments</strong>
+                <p>Monitor course payments in ETB.</p>
+              </a>
+
+            </div>
+
+            <p id="message" role="status">
+              Waiting for dashboard data...
+            </p>
+
+          </section>
+
+          <footer class="footer">
+            4U Learning © 2026. All rights reserved.
+          </footer>
+
+        </main>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FIREBASE -->
+
+  <script type="module">
+
+    import { auth, db } from "./firebase.js";
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc,
+      collection,
+      query,
+      where,
+      getCountFromServer
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+    // HTML ELEMENTS
+
+    const loading = document.getElementById("loading");
+    const dashboard = document.getElementById("dashboard");
+
+    const adminName = document.getElementById("adminName");
+    const adminEmail = document.getElementById("adminEmail");
+    const avatar = document.getElementById("avatar");
+
+    const studentCount = document.getElementById("studentCount");
+    const courseCount = document.getElementById("courseCount");
+    const paymentCount = document.getElementById("paymentCount");
+    const adminCount = document.getElementById("adminCount");
+
+    const message = document.getElementById("message");
+
+    const refreshBtn = document.getElementById("refreshBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+
+    let currentAdmin = null;
+    let loadingData = false;
+
+
+    // COUNT FIRESTORE DOCUMENTS
+
+    async function countDocuments(collectionName, role = null) {
+
+      let target = collection(db, collectionName);
+
+      if (role) {
+        target = query(
+          target,
+          where("role", "==", role)
+        );
+      }
+
+      const result = await getCountFromServer(target);
+
+      return result.data().count;
+    }
+
+
+    // LOAD DASHBOARD DATA
+
+    async function loadDashboardData() {
+
+      if (!currentAdmin || loadingData) return;
+
+      loadingData = true;
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "Loading...";
+
+      message.textContent = "Updating dashboard data...";
+
+      const tasks = [
+        {
+          element: studentCount,
+          run: () => countDocuments("users", "student"),
+          name: "Students"
+        },
+        {
+          element: courseCount,
+          run: () => countDocuments("courses"),
+          name: "Courses"
+        },
+        {
+          element: paymentCount,
+          run: () => countDocuments("payments"),
+          name: "Payments"
+        },
+        {
+          element: adminCount,
+          run: () => countDocuments("users", "admin"),
+          name: "Administrators"
+        }
+      ];
+
+      const results = await Promise.allSettled(
+        tasks.map(task => task.run())
+      );
+
+      let unavailable = [];
+
+      results.forEach((result, index) => {
+
+        const task = tasks[index];
+
+        if (result.status === "fulfilled") {
+
+          task.element.textContent =
+            result.value.toLocaleString();
+
+        } else {
+
+          task.element.textContent = "N/A";
+          unavailable.push(task.name);
+
+          console.error(
+            task.name + " count error:",
+            result.reason
+          );
+
+        }
+
+      });
+
+      const updated = new Date().toLocaleTimeString();
+
+      message.textContent =
+        unavailable.length
+          ? "Some data could not be loaded: " +
+            unavailable.join(", ") +
+            ". Check collection availability and Firestore rules. Updated " +
+            updated
+          : "All dashboard statistics updated successfully at " +
+            updated + ".";
+
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "↻ Refresh Data";
+
+      loadingData = false;
+    }
+
+
+    // VERIFY ADMINISTRATOR
+
+    onAuthStateChanged(auth, async (user) => {
+
+      if (!user) {
+        window.location.replace("auth.html");
+        return;
+      }
+
+      try {
+
+        const profileRef = doc(db, "users", user.uid);
+        const profileSnap = await getDoc(profileRef);
+
+        if (!profileSnap.exists()) {
+
+          message.textContent =
+            "Administrator profile does not exist.";
+
+          await signOut(auth);
+          window.location.replace("auth.html");
+          return;
+        }
+
+        const profile = profileSnap.data();
+
+        if (profile.role !== "admin") {
+
+          alert("Administrator access denied.");
+
+          await signOut(auth);
+          window.location.replace("auth.html");
+          return;
+        }
+
+        currentAdmin = user;
+
+        const displayName =
+          profile.displayName ||
+          user.displayName ||
+          "Administrator";
+
+        adminName.textContent = displayName;
+        adminEmail.textContent = user.email || "";
+
+        avatar.textContent =
+          displayName.charAt(0).toUpperCase();
+
+        loading.style.display = "none";
+        dashboard.style.display = "block";
+
+        await loadDashboardData();
+
+      } catch (error) {
+
+        console.error("Dashboard verification error:", error);
+
+        loading.innerHTML =
+          "<h2>Unable to load dashboard</h2>" +
+          "<p>" + error.message + "</p>" +
+          "<p>Check Firebase and Firestore permissions.</p>";
+
+      }
+
+    });
+
+
+    // REFRESH BUTTON
+
+    refreshBtn.addEventListener("click", () => {
+      loadDashboardData();
+    });
+
+
+    // LOGOUT
+
+    logoutBtn.addEventListener("click", async () => {
+
+      try {
+
+        await signOut(auth);
+
+        window.location.replace("auth.html");
+
+      } catch (error) {
+
+        alert("Logout error: " + error.message);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
