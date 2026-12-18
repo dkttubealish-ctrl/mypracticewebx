@@ -1,6 +1,6 @@
 
 plugins {
-    kotlin("js") version "2.5.0"
+    kotlin("multiplatform") version "2.5.0"
 }
 
 repositories {
