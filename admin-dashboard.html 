@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142b55">
+
+  <title>4U Learning | Admin Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #172554;
+    }
+
+    header {
+      background: #142b55;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: #4ade80;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .logout {
+      background: #f43f5e;
+      color: white;
+    }
+
+    .logout:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+
+    #status {
+      background: white;
+      padding: 18px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    #dashboard {
+      display: none;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      margin-bottom: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 15px;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .profile {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-top: 22px;
+      line-height: 2;
+    }
+
+    .success {
+      color: #15803d;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>4U Learning Admin</h1>
+
+  <button class="logout" id="logoutBtn" hidden>
+    Logout
+  </button>
+</header>
+
+<main>
+
+  <div id="status">
+    Checking administrator authentication...
+  </div>
+
+  <section id="dashboard" hidden>
+
+    <div class="welcome">
+      <h2>
+        Welcome, <span id="adminName">Administrator</span>!
+      </h2>
+
+      <p>Manage your 4U Learning platform.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h2>Course Management</h2>
+        <p>Add, edit and manage courses.</p>
+        <a href="./admin-courses.html">Manage Courses →</a>
+      </div>
+
+      <div class="card">
+        <h2>Student Management</h2>
+        <p>Manage student accounts.</p>
+        <a href="./admin-students.html">Manage Students →</a>
+      </div>
+
+      <div class="card">
+        <h2>Payments</h2>
+        <p>Manage student payments.</p>
+        <a href="./admin-payments.html">Manage Payments →</a>
+      </div>
+
+      <div class="card">
+        <h2>Enrollments</h2>
+        <p>Manage course enrollments.</p>
+      </div>
+
+    </div>
+
+    <section class="profile">
+
+      <h2>Administrator Profile</h2>
+
+      <p>
+        Name:
+        <strong id="profileName"></strong>
+      </p>
+
+      <p>
+        Email:
+        <strong id="profileEmail"></strong>
+      </p>
+
+      <p>
+        Role:
+        <strong>Administrator</strong>
+      </p>
+
+    </section>
+
+  </section>
+
+</main>
+
+<script type="module">
+
+  // Use the SAME Firebase connection as auth.js
+  import { auth, db } from "./firebase.js";
+
+  import {
+    onAuthStateChanged,
+    signOut,
+    setPersistence,
+    browserLocalPersistence
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+  import {
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+  const status = document.getElementById("status");
+  const dashboard = document.getElementById("dashboard");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  const adminName = document.getElementById("adminName");
+  const profileName = document.getElementById("profileName");
+  const profileEmail = document.getElementById("profileEmail");
+
+  let redirecting = false;
+
+  function showError(message) {
+    dashboard.hidden = true;
+    status.hidden = false;
+    status.className = "error";
+    status.textContent = message;
+  }
+
+  function isAdmin(profile) {
+    const role = String(profile.role || "")
+      .trim()
+      .toLowerCase();
+
+    const admin = profile.admin;
+
+    return (
+      role === "admin" ||
+      admin === true ||
+      (
+        typeof admin === "string" &&
+        admin.trim().toLowerCase() === "admin"
+      )
+    );
+  }
+
+  async function verifyAdministrator(user) {
+
+    if (!user) {
+
+      if (!redirecting) {
+        redirecting = true;
+        window.location.replace("./auth.html");
+      }
+
+      return;
+    }
+
+    try {
+
+      console.log("ADMIN AUTHENTICATION CHECK");
+      console.log("Project:", auth.app.options.projectId);
+      console.log("UID:", user.uid);
+      console.log("Email:", user.email);
+
+      const profileRef = doc(db, "users", user.uid);
+      const profileSnapshot = await getDoc(profileRef);
+
+      if (!profileSnapshot.exists()) {
+        showError(
+          "Administrator profile not found. Check users/" + user.uid +
+          " in Firestore."
+        );
+        return;
+      }
+
+      const profile = profileSnapshot.data();
+
+      console.log("Firestore administrator fields:", {
+        role: profile.role,
+        admin: profile.admin
+      });
+
+      if (!isAdmin(profile)) {
+        showError(
+          "Access denied. Administrator permission required. " +
+          "Check the role and admin fields in Firestore."
+        );
+        return;
+      }
+
+      const name =
+        profile.displayName ||
+        profile.fullName ||
+        user.displayName ||
+        "Administrator";
+
+      adminName.textContent = name;
+      profileName.textContent = name;
+      profileEmail.textContent = user.email || profile.email || "";
+
+      status.className = "success";
+      status.textContent =
+        "Administrator verified successfully: " + user.email;
+
+      dashboard.hidden = false;
+      logoutBtn.hidden = false;
+
+      console.log("ADMIN DASHBOARD ACCESS GRANTED");
+
+    } catch (error) {
+
+      console.error("Administrator verification error:", error);
+
+      showError(
+        "Unable to verify administrator: " + error.message
+      );
+
+    }
+  }
+
+  async function initializeDashboard() {
+
+    try {
+
+      await setPersistence(auth, browserLocalPersistence);
+
+      onAuthStateChanged(auth, async (user) => {
+        await verifyAdministrator(user);
+      });
+
+    } catch (error) {
+
+      console.error("Firebase initialization error:", error);
+
+      showError(
+        "Firebase initialization failed: " + error.message
+      );
+
+    }
+  }
+
+  logoutBtn.addEventListener("click", async () => {
+
+    try {
+
+      logoutBtn.disabled = true;
+
+      await signOut(auth);
+
+      window.location.replace("./auth.html");
+
+    } catch (error) {
+
+      console.error("Logout error:", error);
+
+      alert("Logout failed: " + error.message);
+
+      logoutBtn.disabled = false;
+
+    }
+
+  });
+
+  console.log(
+    "4U Learning admin dashboard connected to:",
+    auth.app.options.projectId
+  );
+
+  initializeDashboard();
+
+</script>
+
+</body>
+</html>
